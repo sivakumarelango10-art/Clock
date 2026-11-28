@@ -1,76 +1,64 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090d18" />
-    <meta name="description" content="A beautiful world clock. See your local time in a clear 12-hour format, with date, seconds, and timezone." />
-    <title>TIME / World Clock</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <main class="shell">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="Time home"><span class="brand-mark">t</span><span>TIME<span class="brand-dot">.</span></span></a>
-        <div class="live-indicator"><span class="pulse"></span><span>LIVE LOCAL TIME</span></div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1f" />
+  <meta name="description" content="A beautifully animated 12-hour world clock with live hours, minutes, seconds and local timezone." />
+  <title>TIME — Your World Clock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="backdrop-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TIME home"><span class="brand-mark">t</span><span>TIME<span class="brand-dot">.</span></span></a>
+      <div class="live-indicator"><span class="pulse"></span><span>LIVE WORLD CLOCK</span></div>
+    </header>
 
-      <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR MOMENT, RIGHT NOW</p>
-        <h1 id="page-title">Every second<br /><span>has its place.</span></h1>
-        <p class="intro">A little clarity in a world that never stops moving.</p>
-      </section>
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A MOMENT IN MOTION</p>
+      <h1>Time moves.<br /><span>Make it yours.</span></h1>
+      <p class="intro">Your local time, brought to life. Every second, beautifully in sync.</p>
+    </section>
 
-      <section class="clock-card" aria-label="Current local time">
-        <div class="card-topline">
-          <div class="location-wrap">
-            <span class="location-icon" aria-hidden="true">◎</span>
-            <div>
-              <p class="micro-label">YOUR LOCAL TIME</p>
-              <h2 id="location">Detecting your location…</h2>
-            </div>
-          </div>
-          <span class="live-pill"><span class="pulse"></span> LIVE</span>
+    <section class="clock-card" aria-label="Current local time">
+      <div class="card-glow"></div>
+      <div class="card-topline">
+        <div class="location-wrap">
+          <span class="location-icon">✳</span>
+          <div><p class="micro-label">YOUR TIMEZONE</p><h2 id="location">Finding your time zone…</h2></div>
         </div>
+        <span class="live-pill"><span class="pulse"></span> LIVE</span>
+      </div>
 
-        <div class="time-area">
-          <div class="time-row" aria-live="off">
-            <span id="hours" class="digit">--</span><span class="colon">:</span><span id="minutes" class="digit">--</span>
-            <span id="period" class="period">--</span>
-          </div>
-          <div class="seconds-row"><span class="seconds-indicator"></span><span id="seconds">00</span><span class="seconds-caption">SECONDS</span></div>
+      <div class="time-area">
+        <div class="time-row" aria-label="Current time">
+          <div class="time-unit"><span class="unit-label">HOURS</span><span id="hours" class="digit">--</span></div>
+          <span class="separator">:</span>
+          <div class="time-unit"><span class="unit-label">MINUTES</span><span id="minutes" class="digit">--</span></div>
+          <span class="separator">:</span>
+          <div class="time-unit"><span class="unit-label">SECONDS</span><span id="seconds" class="digit seconds-digit">--</span></div>
+          <span id="period" class="period">--</span>
         </div>
+        <div class="time-caption"><span class="caption-line"></span><span>THE PRESENT MOMENT</span><span class="caption-line"></span></div>
+      </div>
 
-        <div class="card-divider"></div>
-        <div class="details-grid">
-          <div class="detail">
-            <span class="detail-icon">▦</span>
-            <div><p class="micro-label">TODAY</p><p id="date" class="detail-value">—</p></div>
-          </div>
-          <div class="detail">
-            <span class="detail-icon">◷</span>
-            <div><p class="micro-label">TIME ZONE</p><p id="timezone" class="detail-value">—</p></div>
-          </div>
-          <div class="detail">
-            <span class="detail-icon">⌖</span>
-            <div><p class="micro-label">UTC OFFSET</p><p id="offset" class="detail-value">—</p></div>
-          </div>
-        </div>
-      </section>
+      <div class="card-divider"></div>
+      <div class="details-grid">
+        <div class="detail"><span class="detail-icon">▦</span><div><p class="micro-label">TODAY</p><p id="date" class="detail-value">—</p></div></div>
+        <div class="detail"><span class="detail-icon">◷</span><div><p class="micro-label">TIME ZONE</p><p id="timezone" class="detail-value">—</p></div></div>
+        <div class="detail"><span class="detail-icon">⌖</span><div><p class="micro-label">UTC OFFSET</p><p id="offset" class="detail-value">—</p></div></div>
+      </div>
+    </section>
 
-      <section class="world-note">
-        <div class="world-icon" aria-hidden="true">✳</div>
-        <div><h3>One world. Many time zones.</h3><p>Your clock adjusts automatically to the time zone set on your device, wherever you are.</p></div>
-      </section>
-
-      <footer class="footer"><span>MADE FOR EVERY MOMENT</span><span class="footer-center">✳</span><span id="year"></span></footer>
-    </main>
-    <script src="/script.js" defer></script>
-  </body>
+    <section class="world-note"><div class="world-icon">✧</div><div><h3>One planet. Every time zone.</h3><p>Wherever you are in the world, your clock stays perfectly in sync with your device's local time.</p></div><span class="note-orbit">✳</span></section>
+    <footer class="footer"><span>DESIGNED TO KEEP YOU IN THE MOMENT</span><span class="footer-center">✳</span><span id="year"></span></footer>
+  </main>
+  <script src="/script.js" defer></script>
+</body>
 </html>

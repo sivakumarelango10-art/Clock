@@ -109,3 +109,21 @@ h1 span { background: linear-gradient(95deg, #b99aff 5%, #ff9ac3 52%, #d6ff75 10
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Center the complete clock experience in the viewport */
+body { min-height: 100svh; }
+.shell { min-height: 100svh; display: flex; flex-direction: column; }
+.hero { margin-top: auto; padding-top: clamp(36px, 6vh, 76px); }
+.footer { margin-top: auto; }
+.clock-card { margin-inline: auto; width: 100%; }
+.digit { backface-visibility: hidden; transform-origin: 50% 65%; will-change: contents, transform, opacity, filter; }
+@media (min-width: 651px) {
+  .hero { padding-bottom: 30px; }
+  .clock-card { max-width: 900px; }
+  .world-note { margin-bottom: clamp(24px, 4vh, 50px); }
+}
+@media (max-height: 760px) and (min-width: 651px) {
+  .hero { padding-top: 30px; }
+  .world-note { margin-bottom: 22px; }
+  .time-area { padding-top: 42px; padding-bottom: 30px; }
+}

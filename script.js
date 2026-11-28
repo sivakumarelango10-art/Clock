@@ -17,7 +17,8 @@
     weekday: "long", year: "numeric", month: "long", day: "numeric"
   });
   const zoneFormatter = new Intl.DateTimeFormat(undefined, { timeZoneName: "long" });
-  const previous = {};
+  const previous = Object.create(null);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function getOffset(date) {
     const minutes = -date.getTimezoneOffset();
@@ -26,14 +27,27 @@
     return `UTC${sign}${String(Math.floor(absolute / 60)).padStart(2, "0")}:${String(absolute % 60).padStart(2, "0")}`;
   }
 
+  // A short, eased vertical roll gives each changed number a soft mechanical glide.
   function setAnimated(element, value, key) {
-    if (previous[key] !== undefined && previous[key] !== value) {
-      element.classList.remove("tick");
-      void element.offsetWidth;
-      element.classList.add("tick");
-    }
+    if (previous[key] === value) return;
+    const hasPreviousValue = previous[key] !== undefined;
     element.textContent = value;
     previous[key] = value;
+
+    if (!hasPreviousValue || reduceMotion.matches || typeof element.animate !== "function") return;
+
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.animate(
+      [
+        { opacity: 0.28, transform: "translate3d(0, 13px, 0) rotateX(-16deg) scale(.985)", filter: "blur(3px)" },
+        { opacity: 1, transform: "translate3d(0, 0, 0) rotateX(0) scale(1)", filter: "blur(0)" }
+      ],
+      {
+        duration: 520,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "none"
+      }
+    );
   }
 
   function updateClock() {
@@ -52,6 +66,9 @@
 
   elements.year.textContent = `© ${new Date().getFullYear()}`;
   updateClock();
-  window.setInterval(updateClock, 200);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateClock(); });
+  // Poll lightly so the display remains aligned even after a sleeping/background tab.
+  window.setInterval(updateClock, 100);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateClock();
+  });
 })();

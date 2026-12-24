@@ -2,7 +2,7 @@
 
 A clean, responsive 12-hour clock that automatically displays each visitor's local time.
 
-## Features
+## Feature
 
 - 12-hour time with AM/PM and live seconds
 - Automatically uses the visitor's device timezone
